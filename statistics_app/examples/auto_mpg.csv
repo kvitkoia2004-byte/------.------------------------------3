@@ -17,7 +17,7 @@ car_name,cylinders,displacement,horsepower,weight,acceleration,model_year,origin
 "plymouth,duster",6,198,95,2833,15.5,70,1,22
 "amc,hornet",6,199,97,2774,15.5,70,1,18
 "ford,maverick",6,200,85,2587,16,70,1,21
-"datsun,pl510",4,97,88,2130,14.5,70,3,27
+"datsun,pl510",4,97,88,2130,14.5,70,3,25
 "volkswagen,1131,deluxe,sedan",4,97,46,1835,20.5,70,2,26
 "peugeot,504",4,110,87,2672,17.5,70,2,25
 "audi,100,ls",4,107,90,2430,14.5,70,2,24
