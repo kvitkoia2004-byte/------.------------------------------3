@@ -33,16 +33,35 @@ def main(argv: list[str] | None = None) -> int:
     except (OSError, UnicodeError, csv.Error, ValueError) as exc:
         print(f'Ошибка: {exc}', file=sys.stderr)
         return 1
-    print(f'Объём выборки: {len(values)}')
+    print('\nСТАТИСТИЧЕСКИЙ АНАЛИЗ CSV')
+    print('=' * 48)
+    print('\nДАННЫЕ')
+    print(f'  Файл: {args.path}')
+    print(f'  Столбец: {args.column}')
+    print(f'  Объём выборки: {len(values)}')
+
+    print('\nОПИСАТЕЛЬНЫЕ СТАТИСТИКИ')
     found_modes = modes(values)
-    print('Мода: ' + (', '.join(f'{x:g}' for x in found_modes) if found_modes else 'отсутствует'))
-    print(f'Медиана: {median(values):g}')
-    for p, value in zip(args.quantiles, qs): print(f'Квантиль {p:g}: {value:g}')
-    for point, value in zip(args.points, ecdf): print(f'F({point:g}): {value:g}')
+    print('  Мода: ' + (', '.join(f'{x:g}' for x in found_modes) if found_modes else 'отсутствует'))
+    print(f'  Медиана: {median(values):g}')
+    print('  Квантили:')
+    for p, value in zip(args.quantiles, qs):
+        print(f'    {p:g}  →  {value:g}')
+
+    print('\nЭМПИРИЧЕСКАЯ ФУНКЦИЯ РАСПРЕДЕЛЕНИЯ')
+    print('  Доля наблюдений, не превышающих указанную точку:')
+    for point, value in zip(args.points, ecdf):
+        print(f'    F({point:g}) = {value:g}  ({value:.2%})')
+
+    print('\nПРОВЕРКА СООТВЕТСТВИЯ НОРМАЛЬНОМУ РАСПРЕДЕЛЕНИЮ')
+    print(f'  Параметры: μ = {args.mean:g}, σ = {args.std:g}, α = {args.alpha:g}')
     for name, result in results:
+        print(f'\n  {name}')
         if result is None:
-            print(f'{name}: недоступен (нужно минимум два наблюдения)')
+            print('    Критерий недоступен: нужно минимум два наблюдения.')
         else:
             conclusion = 'гипотеза отклонена' if result.reject else 'нет оснований отклонить гипотезу'
-            print(f'{name}: статистика={result.statistic:.10g}, p-value={result.pvalue:.10g}; {conclusion}')
+            print(f'    Статистика: {result.statistic:.10g}')
+            print(f'    p-value:    {result.pvalue:.10g}')
+            print(f'    Вывод:      {conclusion}.')
     return 0
